@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Desert Shine Car Wash</title>
+    <meta name="description" content="Complete your subscription payment for Desert Shine Car Wash in Bahrain.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ── Payment page specific styles ── */
+        .payment-section {
+            max-width: 760px;
+            margin: 60px auto;
+            padding: 0 20px 60px;
+        }
+
+        .payment-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+            overflow: hidden;
+        }
+
+        /* Plan summary bar */
+        .plan-summary {
+            background: #4e5c2b;
+            color: #fff;
+            padding: 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .plan-summary h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .plan-summary .plan-price-tag {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #d4762c;
+        }
+
+        .plan-summary .plan-price-tag span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #e8dcc8;
+        }
+
+        /* Form body */
+        .payment-form-body {
+            padding: 36px 32px;
+        }
+
+        .payment-form-body h3 {
+            font-size: 1.05rem;
+            color: #4e5c2b;
+            margin: 0 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 2px solid #e8dcc8;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4e5c2b;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 11px 14px;
+            border: 1.5px solid #e8dcc8;
+            border-radius: 7px;
+            font-size: 0.97rem;
+            color: #2c2c2c;
+            background: #faf8f5;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #6b7c3e;
+            box-shadow: 0 0 0 3px rgba(107,124,62,0.12);
+            background: #fff;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .card-icon {
+            background: #f0ece4;
+            border: 1.5px solid #e8dcc8;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4e5c2b;
+            letter-spacing: 0.04em;
+        }
+
+        .card-icon.visa   { color: #1a1f71; }
+        .card-icon.mc    { color: #eb001b; }
+        .card-icon.amex  { color: #016fd0; }
+
+        .divider {
+            border: none;
+            border-top: 1.5px solid #e8dcc8;
+            margin: 28px 0;
+        }
+
+        .order-summary {
+            background: #faf8f5;
+            border: 1.5px solid #e8dcc8;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+        }
+
+        .order-summary table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .order-summary td {
+            padding: 6px 0;
+            color: #2c2c2c;
+        }
+
+        .order-summary td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .order-summary tr.total td {
+            border-top: 1.5px solid #e8dcc8;
+            padding-top: 12px;
+            margin-top: 6px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #4e5c2b;
+        }
+
+        .order-summary tr.total td:last-child {
+            color: #d4762c;
+            font-size: 1.1rem;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: #d4762c;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            transition: background 0.2s, transform 0.1s;
+            font-family: inherit;
+        }
+
+        .btn-pay:hover {
+            background: #b8621f;
+            transform: translateY(-1px);
+        }
+
+        .btn-pay:active {
+            transform: translateY(0);
+        }
+
+        .secure-note {
+            text-align: center;
+            font-size: 0.80rem;
+            color: #999;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #6b7c3e;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 22px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: #4e5c2b; }
+
+        /* Success overlay */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-overlay.active { display: flex; }
+
+        .success-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 48px 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .success-box h2 {
+            color: #4e5c2b;
+            margin: 0 0 10px;
+        }
+
+        .success-box p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .success-box a {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #6b7c3e;
+            color: #fff;
+            border-radius: 7px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .success-box a:hover { background: #4e5c2b; }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .payment-form-body { padding: 24px 18px; }
+            .plan-summary { padding: 18px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Desert <span>Shine</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="plans.html" class="active">Plans</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-banner">
+        <h1>Secure Payment</h1>
+        <p>Complete your Desert Shine subscription below.</p>
+    </div>
+
+    <main>
+        <div class="payment-section">
+            <a href="plans.html" class="back-link">← Back to Plans</a>
+
+            <div class="payment-wrapper">
+
+                <!-- Plan summary -->
+                <div class="plan-summary">
+                    <h2 id="summaryPlanName">Standard Plan</h2>
+                    <div class="plan-price-tag" id="summaryPlanPrice">9.500 <span>BHD / month</span></div>
+                </div>
+
+                <div class="payment-form-body">
+
+                    <!-- Order summary table -->
+                    <div class="order-summary">
+                        <table>
+                            <tr>
+                                <td id="orderPlanName">Standard Plan (monthly)</td>
+                                <td id="orderPlanPrice">9.500 BHD</td>
+                            </tr>
+                            <tr>
+                                <td>VAT (10%)</td>
+                                <td id="orderVAT">0.950 BHD</td>
+                            </tr>
+                            <tr class="total">
+                                <td>Total Due Today</td>
+                                <td id="orderTotal">10.450 BHD</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Personal details -->
+                    <h3>Personal Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="Ali" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Al Mansoori" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+973 3XXX XXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="branch">Preferred Branch</label>
+                            <select id="branch">
+                                <option value="seef">Seef Branch</option>
+                                <option value="isa">Isa Town Branch</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Payment details -->
+                    <h3>Card Details</h3>
+                    <div class="card-icons">
+                        <span class="card-icon visa">VISA</span>
+                        <span class="card-icon mc">MC</span>
+                        <span class="card-icon amex">AMEX</span>
+                        <span class="card-icon">MADA</span>
+                        <span class="card-icon">BENEFIT</span>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" placeholder="As it appears on your card" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM / YY" maxlength="7" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <button class="btn-pay" onclick="handlePayment()">🔒 Pay Now — <span id="payBtnTotal">10.450 BHD</span></button>
+                    <p class="secure-note">🔐 Your payment is encrypted and secure. We never store card details.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-box">
+            <div class="success-icon">✅</div>
+            <h2>Payment Successful!</h2>
+            <p>Welcome to Desert Shine! Your <strong id="successPlanName">Standard Plan</strong> is now active. A confirmation has been sent to your email.</p>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4>Desert Shine Car Wash</h4>
+                <p>Your trusted car wash subscription service in Bahrain. Clean cars, happy drivers.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="services.html">Services</a></p>
+                <p><a href="plans.html">Subscription Plans</a></p>
+                <p><a href="offers.html">Offers & Add-ons</a></p>
+                <p><a href="contact.html">Contact Us</a></p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Phone: +973 3364 8122</p>
+                <p>WhatsApp: +973 3991 2744</p>
+                <p>Email: hello@desertshinebh.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Desert Shine Car Wash, Bahrain. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Plan data
+        const plans = {
+            "Starter Plan":     { price: 3.500 },
+            "Basic Plan":       { price: 6.000 },
+            "Standard Plan":    { price: 9.500 },
+            "Premium Plan":     { price: 13.500 },
+            "Deluxe Plan":      { price: 18.000 },
+            "VIP Unlimited Plan": { price: 26.000 },
+        };
+
+        function fmt(n) {
+            return n.toFixed(3) + " BHD";
+        }
+
+        // Read plan from URL query string e.g. ?plan=Standard+Plan
+        function loadPlan() {
+            const params = new URLSearchParams(window.location.search);
+            const planName = params.get("plan") || "Standard Plan";
+            const plan = plans[planName] || plans["Standard Plan"];
+            const vat = +(plan.price * 0.10).toFixed(3);
+            const total = +(plan.price + vat).toFixed(3);
+
+            document.getElementById("summaryPlanName").textContent = planName;
+            document.getElementById("summaryPlanPrice").innerHTML = plan.price.toFixed(3) + ' <span>BHD / month</span>';
+            document.getElementById("orderPlanName").textContent = planName + " (monthly)";
+            document.getElementById("orderPlanPrice").textContent = fmt(plan.price);
+            document.getElementById("orderVAT").textContent = fmt(vat);
+            document.getElementById("orderTotal").textContent = fmt(total);
+            document.getElementById("payBtnTotal").textContent = fmt(total);
+            document.getElementById("successPlanName").textContent = planName;
+        }
+
+        loadPlan();
+
+        // Format card number with spaces
+        document.getElementById("cardNumber").addEventListener("input", function(e) {
+            let v = e.target.value.replace(/\D/g, "").substring(0, 16);
+            e.target.value = v.replace(/(.{4})/g, "$1 ").trim();
+        });
+
+        // Format expiry
+        document.getElementById("expiry").addEventListener("input", function(e) {
+            let v = e.target.value.replace(/\D/g, "").substring(0, 4);
+            if (v.length >= 3) v = v.substring(0,2) + " / " + v.substring(2);
+            e.target.value = v;
+        });
+
+        // CVV numbers only
+        document.getElementById("cvv").addEventListener("input", function(e) {
+            e.target.value = e.target.value.replace(/\D/g, "");
+        });
+
+        function handlePayment() {
+            const fields = ["firstName","lastName","email","phone","cardName","cardNumber","expiry","cvv"];
+            let valid = true;
+            fields.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el.value.trim()) {
+                    el.style.borderColor = "#c0392b";
+                    valid = false;
+                } else {
+                    el.style.borderColor = "#e8dcc8";
+                }
+            });
+            if (!valid) {
+                alert("Please fill in all required fields.");
+                return;
+            }
+            document.getElementById("successOverlay").classList.add("active");
+        }
+    </script>
+
+</body>
+</html>
